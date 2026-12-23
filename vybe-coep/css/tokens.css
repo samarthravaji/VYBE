@@ -1,0 +1,50 @@
+:root {
+  /* Palette — Deep Obsidian & Midnight Slate + Electric Cyan / Violet Tech Accents */
+  --bg-void: #05060b;
+  --bg-stage: #090b14;
+  --bg-elevated: #101423;
+  --bg-panel: #161b2e;
+  --bg-card-dark: #0e1220;
+  --bg-card-hover: #171d33;
+  --bg-input-dark: #090c16;
+
+  --ink-primary: #eef2ff;
+  --ink-secondary: #a6b1cc;
+  --ink-muted: #6e7a99;
+
+  --accent-primary: #6d4aff;
+  --accent-primary-bright: #8568ff;
+  --accent-cyan: #22d3ee;
+  --accent-ice: #bae6fd;
+  --accent-orchid: #c084fc;
+  --accent-emerald: #34d399;
+
+  --border-subtle: rgba(148, 163, 214, 0.14);
+  --border-strong: rgba(56, 189, 248, 0.34);
+  --border-glow: rgba(109, 74, 255, 0.45);
+
+  /* Typography */
+  --font-display: 'Syne', 'Impact', 'Arial Narrow', sans-serif;
+  --font-condensed: 'Oswald', 'Syne', sans-serif;
+  --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 24px 64px rgba(0, 0, 0, 0.72);
+  --shadow-glow-cyan: 0 0 34px rgba(34, 211, 238, 0.3);
+  --shadow-glow-violet: 0 12px 36px rgba(109, 74, 255, 0.42);
+
+  /* Z-index layers */
+  --z-stage: 10;
+  --z-seats: 25;
+  --z-hud: 40;
+  --z-navbar: 60;
+  --z-modal: 80;
+  --z-preloader: 100;
+}

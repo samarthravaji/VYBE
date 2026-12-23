@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Dashboard | VYBE COEP Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="dashboard-shell" id="dashboardShell" hidden>
+    <header class="dash-topbar">
+      <div class="dash-brand">
+        <strong style="font-family: var(--font-display); font-size: 1.25rem; color: var(--accent-cyan);">∞ VYBE</strong>
+        <span class="dash-tag">Member Dashboard</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span id="topbarUserId" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-secondary);"></span>
+        <button type="button" class="btn-ghost" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <section class="welcome-banner" aria-label="Member Welcome">
+      <div class="welcome-identity">
+        <div class="member-avatar" id="memberAvatar">VY</div>
+        <div>
+          <span class="dash-tag" style="margin-bottom: 6px; display: inline-block;">AUTHENTICATED MEMBER</span>
+          <h1 id="welcomeHeading" style="margin: 4px 0 4px; font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.1rem);"></h1>
+          <div id="memberSubline" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-cyan);"></div>
+        </div>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-secondary);">
+        Status: <strong style="color: var(--accent-emerald);">Active • COEP Tech</strong>
+      </div>
+    </section>
+
+    <section class="dash-grid">
+      <article class="dash-card">
+        <h2>Member ID & Specific QR Code</h2>
+        <div class="qr-panel">
+          <div id="qrMount"></div>
+          <div style="flex: 1; min-width: 180px;">
+            <div id="qrCodeId" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-cyan); letter-spacing: 0.12em;"></div>
+            <div id="qrMemberName" style="font-size: 1.18rem; font-weight: 800; margin: 4px 0 6px;"></div>
+            <div style="font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.45;">
+              Unique digital pass for VYBE internal club check-ins and campus sessions.
+            </div>
+          </div>
+        </div>
+
+        <div class="info-rows" id="memberInfoRows"></div>
+      </article>
+
+      <article class="dash-card">
+        <h2>Your Portfolios & Club Workspace</h2>
+        <div class="portfolio-chips" id="portfolioChips"></div>
+
+        <div style="margin-top: 22px; padding: 16px; border-radius: 12px; background: var(--bg-input); border: 1px solid var(--border-subtle);">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-cyan); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px;">
+            Primary Technical Track
+          </div>
+          <div id="memberTrackValue" style="font-weight: 700; font-size: 1rem;"></div>
+        </div>
+
+        <div style="margin-top: 16px; padding: 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-subtle);">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px;">
+            Club Notice
+          </div>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.5;">
+            Welcome to the VYBE COEP member workspace. Your login session is active on this browser—use <strong>Logout</strong> when using a shared lab PC.
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script defer src="js/members.js"></script>
+  <script defer src="js/dashboard.js"></script>
+</body>
+</html>

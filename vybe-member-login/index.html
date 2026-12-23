@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Login | VYBE COEP Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-card" aria-label="VYBE Member Login">
+      <div class="brand-header">
+        <svg class="infinity-svg" viewBox="0 0 180 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="infLoginGrad" x1="12" y1="43" x2="168" y2="43" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#22D3EE" />
+              <stop offset="0.5" stop-color="#6D4AFF" />
+              <stop offset="1" stop-color="#C084FC" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M46 21C29.4 21 16 30.8 16 43C16 55.2 29.4 65 46 65C66 65 82 43 90 43C98 43 114 21 134 21C150.6 21 164 30.8 164 43C164 55.2 150.6 65 134 65C114 65 98 43 90 43C82 43 66 21 46 21Z"
+            stroke="url(#infLoginGrad)"
+            stroke-width="8"
+            stroke-linecap="round"
+          />
+        </svg>
+        <h1 class="brand-title">VYBE LOGIN</h1>
+        <p class="brand-subtitle">COEP Club Member Portal</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field-group">
+          <label for="userIdInput">User ID</label>
+          <input
+            id="userIdInput"
+            name="userId"
+            type="text"
+            class="field-input"
+            placeholder="Enter your User ID (e.g. sayan)"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="passwordInput">Password</label>
+          <div class="input-wrap">
+            <input
+              id="passwordInput"
+              name="password"
+              type="password"
+              class="field-input has-toggle"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-pass-btn" id="togglePassBtn" aria-label="Show password">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <div id="loginError" class="error-banner" role="alert" hidden>
+          Invalid username and password
+        </div>
+
+        <button type="submit" class="btn-primary">Login →</button>
+      </form>
+
+      <div class="helper-box">
+        <button type="button" class="helper-toggle" id="toggleCredsBtn">
+          View Club Member User IDs
+        </button>
+        <div class="helper-list" id="credsHelperList" hidden>
+          <strong>User IDs:</strong> sayan, anubhav, manasi, ishwari, aryan, shreyas, rushil, shubham, aradhya, aditi, gaurav<br />
+          <strong>Password:</strong> vybe@26
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="js/members.js"></script>
+  <script defer src="js/login.js"></script>
+</body>
+</html>

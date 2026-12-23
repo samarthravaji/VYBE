@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYBE '26 | COEP Technological University Technical Club</title>
+  <meta
+    name="description"
+    content="VYBE – A vibrant community of tech enthusiasts at COEP Technological University, Pune. AI/ML, Full-Stack, Robotics, Cybersecurity, Systems, and Creative Tech."
+  />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@700;800&family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-preloading">
+  <!-- =================================================
+       1. CINEMA-TECH SPROCKET PRELOADER
+       ================================================= -->
+  <div id="preloader" class="preloader" role="dialog" aria-label="VYBE Entrance Sequence">
+    <div class="sprocket-strip" aria-hidden="true"></div>
+
+    <div class="preloader-meta">
+      <span>REEL 01 • COEP</span>
+      <span>BUILD '26 • VYBE</span>
+    </div>
+
+    <div class="preloader-center">
+      <!-- Animated Glowing Infinity Sign -->
+      <svg class="infinity-mark-svg preloader-infinity" viewBox="0 0 180 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="infPreGrad" x1="12" y1="43" x2="168" y2="43" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#22D3EE" />
+            <stop offset="0.5" stop-color="#6D4AFF" />
+            <stop offset="1" stop-color="#C084FC" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M46 21C29.4 21 16 30.8 16 43C16 55.2 29.4 65 46 65C66 65 82 43 90 43C98 43 114 21 134 21C150.6 21 164 30.8 164 43C164 55.2 150.6 65 134 65C114 65 98 43 90 43C82 43 66 21 46 21Z"
+          stroke="rgba(34, 211, 238, 0.22)"
+          stroke-width="11"
+          stroke-linecap="round"
+        />
+        <path
+          class="infinity-trace"
+          d="M46 21C29.4 21 16 30.8 16 43C16 55.2 29.4 65 46 65C66 65 82 43 90 43C98 43 114 21 134 21C150.6 21 164 30.8 164 43C164 55.2 150.6 65 134 65C114 65 98 43 90 43C82 43 66 21 46 21Z"
+          stroke="url(#infPreGrad)"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <div class="preloader-wordmark" id="preloaderWordmark" aria-label="VYBE 26">
+        <span class="kinetic-glyph" data-char="V">V</span>
+        <span class="kinetic-glyph" data-char="Y">Y</span>
+        <span class="kinetic-glyph" data-char="B">B</span>
+        <span class="kinetic-glyph" data-char="E">E</span>
+        <span class="kinetic-edition">'26</span>
+      </div>
+      <div class="preloader-subtitle">A vibrant community of tech enthusiasts • COEP Pune</div>
+
+      <div class="preloader-progress-row">
+        <div class="preloader-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="preloaderProgress">
+          <div class="preloader-track-fill" id="preloaderFill"></div>
+          <div class="preloader-track-ticks" aria-hidden="true"></div>
+        </div>
+        <div class="preloader-percent" id="preloaderPercent">000%</div>
+      </div>
+    </div>
+
+    <button type="button" class="preloader-skip" id="skipPreloaderBtn">Skip Intro →</button>
+    <div class="sprocket-strip" aria-hidden="true"></div>
+  </div>
+
+  <!-- =================================================
+       2. TOP STAGE NAVIGATION WITH OVERHEAD SPOTLIGHTS
+       ================================================= -->
+  <header class="stage-nav" id="stageHeader">
+    <a href="#home" class="brand-lockup" aria-label="VYBE Home">
+      <svg class="brand-logo-svg" viewBox="0 0 156 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="vybeGrad" x1="0" y1="0" x2="156" y2="48" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#22D3EE" />
+            <stop offset="0.55" stop-color="#6D4AFF" />
+            <stop offset="1" stop-color="#C084FC" />
+          </linearGradient>
+        </defs>
+        <path d="M12 10L24 38L36 10" stroke="url(#vybeGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M44 10L55 24L66 10M55 24V38" stroke="url(#vybeGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M76 10H90C94.5 10 97.5 12.6 97.5 16.5C97.5 19.6 95.3 22 92 23C96 24 98.5 26.8 98.5 30.8C98.5 35.1 95.1 38 90 38H76V10ZM82 21H89C91.2 21 92.6 19.8 92.6 17.8C92.6 15.8 91.2 14.6 89 14.6H82V21ZM82 33.4H89.6C92.1 33.4 93.6 32.1 93.6 29.8C93.6 27.5 92.1 26.2 89.6 26.2H82V33.4Z" fill="url(#vybeGrad)" />
+        <path d="M108 10H127V15H114V21.5H125V26.3H114V33H127.5V38H108V10Z" fill="url(#vybeGrad)" />
+        <circle cx="141" cy="14" r="4" fill="#22D3EE" />
+      </svg>
+      <span class="brand-subtag">COEP Tech</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <div class="nav-item is-active" data-nav="home">
+        <a href="#home" class="nav-link">Home</a>
+      </div>
+      <div class="nav-item" data-nav="join">
+        <a href="#join" class="nav-link">Register</a>
+      </div>
+      <div class="nav-item" data-nav="about">
+        <a href="#about" class="nav-link">About</a>
+      </div>
+      <div class="nav-item" data-nav="tracks">
+        <a href="#tracks" class="nav-link">Tracks</a>
+      </div>
+      <div class="nav-item" data-nav="events">
+        <a href="#events" class="nav-link">Events</a>
+      </div>
+      <div class="nav-item" data-nav="projects">
+        <a href="#projects" class="nav-link">Projects</a>
+      </div>
+      <div class="nav-item" data-nav="gallery">
+        <a href="#gallery" class="nav-link">Gallery</a>
+      </div>
+      <div class="nav-item" data-nav="team">
+        <a href="#team" class="nav-link">Team</a>
+      </div>
+      <div class="nav-item" data-nav="portal">
+        <button type="button" class="nav-link" id="navPortalBtn">Member Login</button>
+      </div>
+      <div class="nav-item" id="moreNavDropdown">
+        <button type="button" class="nav-link" id="moreNavToggle" aria-expanded="false" aria-haspopup="true">
+          More ▾
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="#faq" class="nav-dropdown-item" role="menuitem"><span>FAQs & Campus Info</span><span>→</span></a>
+          <a href="#join" class="nav-dropdown-item" role="menuitem">
+            <span>Quick Register</span><span>✦</span>
+          </a>
+          <button type="button" class="nav-dropdown-item" id="navReplayIntro" role="menuitem">
+            <span>Replay Entrance</span><span>↻</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <button type="button" class="nav-mobile-toggle" id="mobileMenuBtn" aria-expanded="false">
+      MENU ☰
+    </button>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="#home">Home</a>
+    <a href="#join">Register / Join VYBE</a>
+    <a href="#about">About VYBE</a>
+    <a href="#tracks">Tech Tracks</a>
+    <a href="#events">Events & Hackathons</a>
+    <a href="#projects">Shipped Projects</a>
+    <a href="#gallery">Filmstrip Gallery</a>
+    <a href="#team">Core Team</a>
+    <a href="#faq">FAQs</a>
+    <button type="button" id="mobilePortalBtn">Member Login ✦</button>
+    <button type="button" id="mobileReplayBtn">Replay Entrance ↻</button>
+  </div>
+
+  <main>
+    <!-- =================================================
+         3. FULL-VIEWPORT STAGE HERO
+         ================================================= -->
+    <section id="home" class="hero-stage" aria-label="VYBE Interactive Stage">
+      <div class="cinema-frame-outer">
+        <div class="cinema-screen is-3d-active" id="cinemaScreen">
+          <img
+            src="assets/hero-stage.jpg"
+            alt="Split-lit dark tech stage contrasting a quiet slate terminal on the left with an open polyhedron cage and glowing cyan-violet infinity sign on the right"
+            class="screen-art-layer"
+          />
+          <img src="assets/hero-stage.jpg" alt="" class="screen-art-anaglyph is-cyan" aria-hidden="true" />
+          <img src="assets/hero-stage.jpg" alt="" class="screen-art-anaglyph is-crimson" aria-hidden="true" />
+
+          <div class="lens-curtain" id="lensCurtain" aria-hidden="true">
+            <div class="lens-left-blueprint" id="lensBlueprint">
+              <span class="lens-badge is-left">SOLO CODE // 01</span>
+            </div>
+            <span class="lens-badge is-right">VYBE COMMUNITY // LIVE</span>
+          </div>
+
+          <div class="screen-vignette" aria-hidden="true"></div>
+
+          <div class="screen-overlay-title">
+            <div class="hero-brand-pair">
+              <svg class="infinity-mark-svg hero-infinity-emblem" viewBox="0 0 180 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="infHeroGrad" x1="12" y1="43" x2="168" y2="43" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#22D3EE" />
+                    <stop offset="0.5" stop-color="#6D4AFF" />
+                    <stop offset="1" stop-color="#C084FC" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M46 21C29.4 21 16 30.8 16 43C16 55.2 29.4 65 46 65C66 65 82 43 90 43C98 43 114 21 134 21C150.6 21 164 30.8 164 43C164 55.2 150.6 65 134 65C114 65 98 43 90 43C82 43 66 21 46 21Z"
+                  stroke="rgba(34, 211, 238, 0.28)"
+                  stroke-width="11"
+                  stroke-linecap="round"
+                />
+                <path
+                  class="infinity-trace"
+                  d="M46 21C29.4 21 16 30.8 16 43C16 55.2 29.4 65 46 65C66 65 82 43 90 43C98 43 114 21 134 21C150.6 21 164 30.8 164 43C164 55.2 150.6 65 134 65C114 65 98 43 90 43C82 43 66 21 46 21Z"
+                  stroke="url(#infHeroGrad)"
+                  stroke-width="7"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <div class="hero-display-wordmark" id="heroWordmark" aria-label="VYBE">
+                <span class="hero-letter" data-dev="वा">V</span>
+                <span class="hero-letter" data-dev="य्">Y</span>
+                <span class="hero-letter" data-dev="ब">B</span>
+                <span class="hero-letter" data-dev="∞">E</span>
+              </div>
+            </div>
+            <div class="hero-subtitle-pill">
+              <strong>VYBE</strong> — A vibrant community of tech enthusiasts • COEP Pune
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <button type="button" class="stage-btn" id="toggle3DBtn">REMOVE 3D GLASSES</button>
+        <button type="button" class="stage-btn is-primary" id="replayEntranceBtn">REPLAY ENTRANCE</button>
+      </div>
+
+      <a href="#about" class="hero-scroll-cue">SCROLL TO EXPLORE VYBE ↓</a>
+
+      <!-- Floating Hero Bulletin Card (anchored cleanly inside hero stage) -->
+      <aside class="promo-dock" aria-label="Club Highlights">
+        <!-- Custom Dark-Tech Mascot SVG peeking beside card -->
+        <svg class="promo-mascot" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="14" y="28" width="48" height="54" rx="10" fill="#101423" stroke="#38BDF8" stroke-width="2.5" />
+          <path d="M22 28V82M38 28V82M54 28V82" stroke="#6D4AFF" stroke-width="4.5" opacity="0.65" />
+          <circle cx="26" cy="20" r="9" fill="#22D3EE" stroke="#05060B" stroke-width="2" />
+          <circle cx="40" cy="15" r="10" fill="#6D4AFF" stroke="#05060B" stroke-width="2" />
+          <circle cx="52" cy="21" r="8" fill="#C084FC" stroke="#05060B" stroke-width="2" />
+          <rect x="20" y="46" width="36" height="22" rx="7" fill="#05060B" stroke="#22D3EE" stroke-width="1.5" />
+          <circle cx="31" cy="56" r="3" fill="#22D3EE" />
+          <circle cx="45" cy="56" r="3" fill="#22D3EE" />
+          <path d="M33 62C36 65 40 65 43 62" stroke="#C084FC" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+
+        <div class="promo-card" id="promoCard">
+          <button type="button" class="promo-close" id="promoCloseBtn" aria-label="Close announcements">×</button>
+          <div class="promo-eyebrow" id="promoEyebrow"></div>
+          <h4 class="promo-title" id="promoTitle"></h4>
+          <p class="promo-desc" id="promoDesc"></p>
+          <button type="button" class="promo-cta" id="promoCtaBtn"></button>
+
+          <div class="promo-pager">
+            <button type="button" class="promo-pager-btn" id="promoPrevBtn" aria-label="Previous announcement">▲</button>
+            <span class="promo-pager-count" id="promoCount">1/3</span>
+            <button type="button" class="promo-pager-btn" id="promoNextBtn" aria-label="Next announcement">▼</button>
+          </div>
+        </div>
+
+        <button type="button" class="promo-restore-pill" id="promoRestoreBtn">
+          ✦ Club Updates (<span id="promoRestoreCount">3</span>)
+        </button>
+      </aside>
+
+      <!-- Auditorium velvet foreground seats -->
+      <div class="auditorium-seats" aria-hidden="true">
+        <div class="seat-row row-back">
+          <div class="seat-silhouette"></div><div class="seat-silhouette"></div><div class="seat-silhouette"></div>
+          <div class="seat-silhouette"></div><div class="seat-silhouette"></div><div class="seat-silhouette"></div>
+          <div class="seat-silhouette"></div><div class="seat-silhouette"></div><div class="seat-silhouette"></div>
+          <div class="seat-silhouette"></div><div class="seat-silhouette"></div><div class="seat-silhouette"></div>
+        </div>
+        <div class="seat-row row-front">
+          <div class="seat-silhouette"></div><div class="seat-silhouette"></div><div class="seat-silhouette"></div>
+          <div class="seat-silhouette"></div><div class="seat-silhouette"></div><div class="seat-silhouette"></div>
+          <div class="seat-silhouette"></div><div class="seat-silhouette"></div><div class="seat-silhouette"></div>
+          <div class="seat-silhouette"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         4. ABOUT VYBE & CLUB STATS
+         ================================================= -->
+    <section id="about" class="page-section is-alt">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">01 // THE COLLECTIVE</div>
+            <h2 class="section-title">Where COEP curiosity takes flight.</h2>
+          </div>
+          <p class="section-lead">
+            Born on the historic COEP Technological University campus, VYBE turns late-night experiments into open-source software, autonomous hardware, and lifelong builder friendships.
+          </p>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">01 / SHIP FIRST</div>
+            <h3>Build Real Artifacts</h3>
+            <p>Skip endless slides—every VYBE track runs weekly hands-on sprints culminating in working demos.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">02 / ALL BRANCHES</div>
+            <h3>Cross-Disciplinary DNA</h3>
+            <p>Comp, IT, EnTC, Mech, Meta & Civil students collaborate side by side on full-stack + hardware rigs.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">03 / OPEN SOURCE</div>
+            <h3>Transparent Codebases</h3>
+            <p>Every tool, PCB schematic, and model built inside VYBE is documented and open-sourced for juniors.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">04 / ZERO GATEKEEPING</div>
+            <h3>Beginner-Safe Space</h3>
+            <p>Come with zero prior hackathon wins—leave with mentors, teammates, and production code.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         5. TECH TRACKS / DOMAINS
+         ================================================= -->
+    <section id="tracks" class="page-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">02 // SPECIALIZED WINGS</div>
+            <h2 class="section-title">Six tracks. One builder ecosystem.</h2>
+          </div>
+          <p class="section-lead">
+            Explore the six specialized technical tracks inside VYBE.
+          </p>
+        </div>
+
+        <div class="tracks-grid" id="tracksGrid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         6. EVENTS, WORKSHOPS & HACKATHONS
+         ================================================= -->
+    <section id="events" class="page-section is-alt">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">03 // ON CAMPUS & LIVE</div>
+            <h2 class="section-title">Events, Jams & Hackathons</h2>
+          </div>
+          <p class="section-lead">
+            Upcoming hackathons, workshops, and Friday Tech Jams will be announced here soon.
+          </p>
+        </div>
+
+        <div class="events-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         7. SHIPPED AT VYBE (PROJECTS)
+         ================================================= -->
+    <section id="projects" class="page-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">04 // BUILT BY MEMBERS</div>
+            <h2 class="section-title">Shipped inside VYBE Labs</h2>
+          </div>
+          <p class="section-lead">
+            Student builds and lab prototypes from our upcoming COEP cohorts will be featured here.
+          </p>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         8. FILM-REEL COMMUNITY GALLERY
+         ================================================= -->
+    <section id="gallery" class="page-section is-alt">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">05 // REEL ARCHIVE</div>
+            <h2 class="section-title">Moments from the COEP floor</h2>
+          </div>
+          <p class="section-lead">
+            Snapshots from our first campus workshops, build nights, and tech jams will appear here soon.
+          </p>
+        </div>
+
+        <div class="filmstrip-shell">
+          <div class="sprocket-strip" aria-hidden="true"></div>
+          <div class="filmstrip-track" id="galleryTrack"></div>
+          <div class="sprocket-strip" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         9. CORE TEAM & LEADS
+         ================================================= -->
+    <section id="team" class="page-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">06 // PORTFOLIOS</div>
+            <h2 class="section-title">Meet the builders running VYBE</h2>
+          </div>
+          <p class="section-lead">
+            Click any portfolio card below to reveal the members leading that wing.
+          </p>
+        </div>
+
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         10. ENTRY-PASS APPLICATION & FAQ
+         ================================================= -->
+    <section id="join" class="page-section is-alt">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">07 // REGISTRATION</div>
+            <h2 class="section-title">Register for VYBE at COEP</h2>
+          </div>
+          <p class="section-lead">
+            Fill out your COEP builder profile below to register and pick your starter track.
+          </p>
+        </div>
+
+        <div class="join-faq-grid">
+          <div class="join-panel">
+            <div class="auth-tabs" role="tablist" aria-label="Registration or Member Login">
+              <button type="button" class="auth-tab is-active" id="tabRegisterBtn" role="tab" aria-selected="true">
+                Register
+              </button>
+              <button type="button" class="auth-tab" id="tabLoginBtn" role="tab" aria-selected="false">
+                Member Login
+              </button>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <div id="registerTabPane">
+              <h3>Register</h3>
+              <p>Submit your details to register for VYBE and get your unique member QR card.</p>
+
+              <form id="joinForm">
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="memberName">Full Name</label>
+                    <input id="memberName" name="name" type="text" placeholder="e.g. Rohan Kulkarni" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="memberMis">COEP MIS / Roll No.</label>
+                    <input id="memberMis" name="mis" type="text" placeholder="e.g. 612403042" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="memberBranch">Year</label>
+                    <select id="memberBranch" name="branch" required>
+                      <option value="">Select Year</option>
+                      <option value="F.Y. (All Branches)">F.Y. (All Branches)</option>
+                      <option value="S.Y.">S.Y.</option>
+                      <option value="T.Y.">T.Y.</option>
+                      <option value="L.Y.">L.Y.</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="memberTrack">Preferred Track</label>
+                    <select id="memberTrack" name="track" required></select>
+                  </div>
+                  <div class="form-field is-full">
+                    <label for="memberPasscode">Create Member Passcode</label>
+                    <input
+                      id="memberPasscode"
+                      name="passcode"
+                      type="password"
+                      minlength="4"
+                      placeholder="At least 4 characters (used for Member Login)"
+                      required
+                    />
+                  </div>
+                  <div class="form-field is-full">
+                    <label for="memberIdea">What excites you to join our club?</label>
+                    <textarea
+                      id="memberIdea"
+                      name="idea"
+                      rows="3"
+                      placeholder="e.g. Collaborating on real AI/web builds, learning across branches, and contributing to tech projects..."
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+                <div id="registerErrorMsg" class="auth-error" hidden></div>
+                <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                  <button type="submit" class="btn-primary">Register</button>
+                  <span style="font-size: 0.78rem; color: var(--ink-secondary);">Zero spam • Open to all COEP students</span>
+                </div>
+              </form>
+            </div>
+
+            <!-- MEMBER LOGIN FORM -->
+            <div id="loginTabPane" hidden>
+              <h3>Member Login</h3>
+              <p>Sign in with your VYBE member name or COEP MIS to open your personal user page.</p>
+
+              <form id="memberLoginForm">
+                <div class="form-grid">
+                  <div class="form-field is-full">
+                    <label for="loginIdentifier">Member Name or COEP MIS</label>
+                    <input
+                      id="loginIdentifier"
+                      name="identifier"
+                      type="text"
+                      placeholder="e.g. Sayan, Aryan, or 612403042"
+                      required
+                    />
+                  </div>
+                  <div class="form-field is-full">
+                    <label for="loginPasscode">Passcode</label>
+                    <input
+                      id="loginPasscode"
+                      name="passcode"
+                      type="password"
+                      placeholder="Enter your passcode"
+                      required
+                    />
+                  </div>
+                </div>
+                <div id="loginErrorMsg" class="auth-error" hidden></div>
+                <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                  <button type="submit" class="btn-primary">Login to User Page →</button>
+                  <span style="font-size: 0.76rem; color: var(--ink-muted);">
+                    Core members demo passcode: <code style="color: var(--accent-cyan);">vybe@26</code>
+                  </span>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div id="faq">
+            <div class="section-kicker" style="margin-bottom: 12px;">FREQUENT QUESTIONS</div>
+            <div class="faq-stack" id="faqStack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================
+       FOOTER
+       ================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="font-family: var(--font-display); font-size: 1.2rem; color: var(--accent-cyan);">∞ VYBE '26</strong>
+        <div class="footer-meta">A vibrant community of tech enthusiasts • COEP Technological University, Shivajinagar, Pune</div>
+      </div>
+      <div class="footer-links">
+        <a href="#tracks">Tracks</a>
+        <a href="#events">Events</a>
+        <a href="#projects">Projects</a>
+        <a href="#join">Register</a>
+        <button type="button" class="btn-ghost" id="footerReplayBtn">Replay Entrance ↻</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================
+       FLOATING BOTTOM-RIGHT ASSISTANT (VYBEBOT ON CALL)
+       ================================================= -->
+  <aside class="vybe-assistant-dock" aria-label="VybeBot Assistant">
+    <div class="vybe-chat-card" id="vybeChatCard">
+      <div class="vybe-chat-header">
+        <div>
+          <div class="vybe-chat-kicker">BY COEP, FOR BUILDERS</div>
+          <h3 class="vybe-chat-title">VybeBot on Call✦</h3>
+        </div>
+        <button type="button" class="vybe-chat-min" id="vybeMinBtn" aria-label="Minimize assistant">—</button>
+      </div>
+
+      <div class="vybe-chat-body" id="vybeChatBody">
+        <div class="chat-msg is-bot">
+          <span class="chat-msg-label">BYTE</span>
+          Byte's online! Ready to find your COEP tech squad? Pick a prompt below or ask me about tracks, hackathons, or joining VYBE.
+        </div>
+      </div>
+
+      <div class="vybe-chat-footer">
+        <div class="vybe-chip-row" id="vybeQuickChips">
+          <button type="button" class="vybe-chip" data-prompt="Find my track">Find my track ↗</button>
+          <button type="button" class="vybe-chip" data-prompt="What's happening?">What's happening? ↗</button>
+          <button type="button" class="vybe-chip" data-prompt="How do I join?">Help me join ↗</button>
+        </div>
+
+        <form class="vybe-input-wrap" id="vybeChatForm">
+          <input
+            type="text"
+            class="vybe-input"
+            id="vybeChatInput"
+            placeholder="Ask Byte about VYBE..."
+            autocomplete="off"
+          />
+          <button type="submit" class="vybe-send-btn" aria-label="Send message">↑</button>
+        </form>
+      </div>
+    </div>
+
+    <button type="button" class="vybe-launcher" id="vybeLauncherBtn" aria-expanded="true">
+      <svg width="26" height="16" viewBox="0 0 44 22" fill="none" aria-hidden="true">
+        <path d="M12 4C7.5 4 4 7.1 4 11C4 14.9 7.5 18 12 18C17.5 18 21 11 22 11C23 11 26.5 18 32 18C36.5 18 40 14.9 40 11C40 7.1 36.5 4 32 4C26.5 4 23 11 22 11C21 11 17.5 4 12 4Z" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" />
+      </svg>
+      <span>Ask Byte ✦</span>
+    </button>
+  </aside>
+
+  <!-- =================================================
+       DEDICATED CLUB MEMBER USER PAGE (AUTHENTICATED VIEW)
+       ================================================= -->
+  <section id="memberUserPage" class="member-user-page" aria-label="VYBE Member User Page" hidden>
+    <div class="user-page-topbar">
+      <div class="brand-lockup">
+        <strong style="font-family: var(--font-display); font-size: 1.25rem; color: var(--accent-cyan);">∞ VYBE</strong>
+        <span class="brand-subtag">Member Portal</span>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn-ghost" id="userPageBackBtn">← Back to Club Site</button>
+        <button type="button" class="btn-primary" id="userPageLogoutBtn">Log Out</button>
+      </div>
+    </div>
+
+    <div class="user-page-shell" id="userPageContent"></div>
+  </section>
+
+  <!-- =================================================
+       SHARED MODAL (REGISTRATION CONFIRMATION & QR)
+       ================================================= -->
+  <div class="modal-backdrop" id="vybeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Scripts (ordered cleanly, works on both localhost and file://) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/stage.js"></script>
+  <script defer src="js/assistant.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
