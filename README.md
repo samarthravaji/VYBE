@@ -1,63 +1,172 @@
-# VYBE COEP — MongoDB & Express Backend
+# ⚡ VYBE COEP — Backend System
 
-Full-stack Node.js + Express + MongoDB (Mongoose) backend powering both the public **VYBE '26 COEP** website (`vybe-coep/`) and the **VYBE Member Portal** (`vybe-member-login/`).
+### Powering the VYBE '26 COEP Website & Member Portal
 
-## Features
+A full-stack backend built with **Node.js, Express.js, MongoDB, and Mongoose**, designed to power both the public VYBE COEP website and its dedicated Member Portal.
 
-- **MongoDB Persistence (Mongoose)**: Stores registered student members, seeded Core Team accounts, announcements, tracks, events (with RSVPs), projects, gallery frames, portfolios, and FAQs.
-- **Secure Authentication**: Passcodes/passwords hashed with `bcryptjs` and stateless JWT sessions (`jsonwebtoken`).
-- **Unified Static + API Server**: Serves `vybe-coep` at `/`, `vybe-member-login` at `/portal/`, and REST endpoints under `/api/*`.
-- **Idempotent Seeding**: `npm run seed` populates all 11 Core Team members (`sayan` through `gaurav`), tracks, announcements, portfolios, and FAQs.
+The system provides secure authentication, centralized data management, member registration, event management, and dynamic content delivery through RESTful APIs.
 
-## Setup
+---
 
-1. **Install dependencies** (already installed if `node_modules/` exists):
-   ```bash
-   npm install
-   ```
+## 🚀 Key Features
 
-2. **Configure MongoDB in `.env`**:
-   Copy `.env.example` to `.env` and set `MONGODB_URI` to either:
-   - Local MongoDB: `mongodb://127.0.0.1:27017/vybe_coep`
-   - MongoDB Atlas: `mongodb+srv://<user>:<password>@<cluster>.mongodb.net/vybe_coep?retryWrites=true&w=majority`
+| Feature | Description |
+|---|---|
+| 🗄️ MongoDB Persistence | Stores members, events, projects, announcements, portfolios, FAQs, and more. |
+| 🔐 Secure Authentication | Password hashing with `bcryptjs` and JWT-based authentication. |
+| 🌐 Unified Server | Serves both websites and REST APIs through one Express server. |
+| 👥 Member Management | Registration, login, profiles, and member verification. |
+| 📅 Event Management | Create events and manage member RSVPs. |
+| 📢 Dynamic Content | Manage announcements, tracks, projects, and gallery frames. |
+| 🌱 Automatic Seeding | Initializes 11 Core Team accounts and default website content. |
 
-   Also set a strong `JWT_SECRET` for production.
+---
 
-3. **Seed initial data (optional — also runs automatically on server boot)**:
-   ```bash
-   npm run seed
-   ```
+## 🛠️ Tech Stack
 
-4. **Start the server**:
-   ```bash
-   npm start
-   ```
-   - Public Club Website: `http://localhost:5005/`
-   - Member Login Portal: `http://localhost:5005/portal/`
-   - Health Check: `http://localhost:5005/api/health`
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime |
+| Express.js | Backend framework |
+| MongoDB | Database |
+| Mongoose | MongoDB object modeling |
+| bcryptjs | Password hashing |
+| JSON Web Token (JWT) | Authentication |
+| REST API | Frontend-backend communication |
 
-## API Endpoints
+---
 
-### Auth (`/api/auth`)
-- `POST /api/auth/register` — Register a new COEP member (`name`, `mis`, `year`, `track`, `passcode`, `reason`)
-- `POST /api/auth/login` — Login using `identifier`/`userId` (name, MIS, or userId) and `passcode`/`password`
-- `GET /api/auth/me` — Get current authenticated member profile *(Bearer JWT required)*
-- `PATCH /api/auth/me` — Update member `track`, `reason`, or `year` *(Bearer JWT required)*
+## 📂 Project Structure
 
-### Club Data (`/api/club`)
-- `GET /api/club/bootstrap` — Hydrate stats (live member/project/event counts), announcements, tracks, events, projects, gallery, team portfolios, and FAQs
-- `GET /api/club/events` / `POST /api/club/events` *(Core Team only)*
-- `POST /api/club/events/:id/rsvp` — Toggle event RSVP *(Bearer JWT required)*
-- `GET /api/club/projects` / `POST /api/club/projects` *(Core Team only)*
-- `POST /api/club/announcements` *(Core Team only)*
+```text
+VYBE-COEP/
+│
+├── vybe-coep/              # Public Club Website
+│
+├── vybe-member-login/      # Member Portal
+│
+├── models/                 # Mongoose Database Models
+│
+├── routes/                 # API Routes
+│
+├── middleware/             # Authentication & Authorization
+│
+├── scripts/                # Database Seeding
+│
+├── .env                    # Environment Variables
+├── .env.example            # Environment Template
+├── package.json            # Dependencies & Scripts
+│
+└── server.js               # Express Server Entry Point
+```
 
-### Members (`/api/members`)
-- `GET /api/members/directory` — Public non-sensitive Core Team directory
-- `GET /api/members` — List registered members *(Core Team only)*
-- `GET /api/members/verify/:memberId` — Verify a member QR pass ID *(Core Team only)*
+*Note: Adjust the folder names above if your actual repository structure differs.*
 
-## Tests
+---
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
 
 ```bash
-npm test
+git clone <your-repository-url>
+cd VYBE-COEP
 ```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file in the project root.
+
+Add your MongoDB connection string:
+
+**Option A — Local MongoDB**
+
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017/vybe_coep
+JWT_SECRET=your_strong_secret_key
+PORT=5005
+```
+
+**Option B — MongoDB Atlas**
+
+```env
+MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/vybe_coep?retryWrites=true&w=majority
+JWT_SECRET=your_strong_secret_key
+PORT=5005
+```
+
+Replace the placeholders with your actual credentials. Never upload `.env` to GitHub.
+
+### 4. Seed Initial Data
+
+```bash
+npm run seed
+```
+
+This initializes the default database content, including:
+
+- 11 Core Team accounts
+- Tracks
+- Announcements
+- Portfolios
+- FAQs
+
+Seeding is optional if automatic seeding is enabled during server startup.
+
+### 5. Start the Backend
+
+```bash
+npm start
+```
+
+---
+
+## 🌐 Access the Application
+
+Once the server is running:
+
+| Application | Local URL |
+|---|---|
+| ⚡ Public Website | http://localhost:5005/ |
+| 👤 Member Portal | http://localhost:5005/portal/ |
+| ❤️ API Health Check | http://localhost:5005/api/health |
+
+---
+
+## 🔌 API Documentation
+
+### 1. Authentication — `/api/auth`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/register` | Register a new member | Public |
+| POST | `/login` | Member login | Public |
+| GET | `/me` | Get authenticated profile | JWT |
+| PATCH | `/me` | Update member profile | JWT |
+
+**Registration fields:**
+
+`name`, `mis`, `year`, `track`, `passcode`, `reason`
+
+**Login fields:**
+
+`identifier` / `userId` and `passcode` / `password`.
+
+### 2. Club Management — `/api/club`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/bootstrap` | Fetch complete website data |
+| GET | `/events` | Fetch events |
+| POST | `/events` | Create an event |
+| POST | `/events/:id/rsvp` | Toggle event RSVP |
+| GET | `/projects` | Fetch projects |
+| POST | `/projects` | Create a project |
+| POST | `/announcements` | Publish announcements |
+
